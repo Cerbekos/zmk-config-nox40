@@ -15,7 +15,7 @@
 &mt {
     tapping-term-ms = <180>;
     quick-tap-ms = <160>;
-    flavor = "balanced";
+    flavor = "hold-preferred";
 };
 
 /* ビヘイビア・キーマップ関連 */
