@@ -7,66 +7,57 @@
 /* レイヤー・モディファイアカスタマイズ */
 
 &lt {
-    quick-tap-ms = <180>;
-    flavor = "tap-preferred";
+    tapping-term-ms = <180>;
+    quick-tap-ms = <160>;
+    flavor = "hold-preferred";
 };
 
 &mt {
-    quick-tap-ms = <180>;
-    flavor = "tap-preferred";
+    tapping-term-ms = <180>;
+    quick-tap-ms = <160>;
+    flavor = "balanced";
 };
 
 /* ビヘイビア・キーマップ関連 */
 
 / {
     behaviors {
-        ht: my_hold_tap {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <180>;
-            quick-tap-ms = <180>;
-            require-prior-idle-ms = <125>;
-            bindings = <&kp>, <&kp>;
-            display-name = "Hold-Tap";
-        };
-
         /* タップダンス */
 
-        td_QEC: tap_dance_0 {
+        td_COMMA_SEMI: tap_dance_1 {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <180>;
-            bindings = <&mt LCTRL Q>, <&kp ESC>;
-
-            label = "Q";
-        };
-
-        td_CS: tap_dance_1 {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <180>;
+            tapping-term-ms = <170>;
             bindings = <&kp COMMA>, <&kp SEMI>;
 
             label = ",";
         };
 
-        td_DC: tap_dance_2 {
+        td_DOT_COLON: tap_dance_2 {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <180>;
+            tapping-term-ms = <170>;
             bindings = <&kp DOT>, <&jp_colon>;
 
             label = ".";
         };
 
-        td_CME: tap_dance_3 {
+        td_Ctrl_MINUS_EQUAL: tap_dance_3 {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <150>;
+            tapping-term-ms = <170>;
             bindings = <&mt RCTRL MINUS>, <&jp_equal>;
 
-            label = "-";
+            label = "/";
+        };
+
+        td_Ctrl_Q_ESC: tap_dance_4 {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <170>;
+            bindings = <&mt RCTRL Q>, <&kp ESC>;
+
+            label = "Q";
         };
 
         /* 日本語キーボード用マクロ定義 */
@@ -233,62 +224,71 @@
         };
     };
 
-    /* キーマップ */
+    /* キーマップ (Gridaria 準拠 / Gridaria専用機能を除外) */
 
     keymap {
         compatible = "zmk,keymap";
 
         layer_0 {
             bindings = <
-                &td_QEC        &kp W          &kp E        &kp R        &kp T        &kp ESC         &jp_lpar    &kp Y        &kp U        &kp I        &kp O        &kp P
-                &kp A          &kp S          &kp D        &kp F        &kp G        &kp TAB         &jp_rpar    &kp H        &kp J        &kp K        &kp L        &td_CME
-                &ht LSHFT Z    &kp X          &kp C        &kp V        &kp B                                    &kp N        &kp M        &td_CS       &td_DC       &ht RSHFT SLASH
-                                              &mt LALT CAPS &lt 1 SPACE &lt 3 DEL                                &lt 4 BSPC   &lt 2 RET    &mt RGUI K_APP
+                &td_Ctrl_Q_ESC &kp W        &kp E        &kp R        &kp T        &mt LCTRL ESC       &mt RCTRL RS(CAPSLOCK) &kp Y        &kp U          &kp I          &kp O         &kp P
+                &kp A          &kp S        &kp D        &kp F        &kp G        &lt 6 TAB           &mo 5                  &kp H        &kp J          &kp K          &kp L         &td_Ctrl_MINUS_EQUAL
+                &mt LSHFT Z    &kp X        &kp C        &kp V        &kp B                                                   &kp N        &kp M          &td_COMMA_SEMI &td_DOT_COLON &mt RSHFT SLASH
+                                            &mt LALT GRAVE &lt 1 SPACE &mo 3                                                  &lt 2 RET    &mt RALT BSPC  &mt RGUI DEL
             >;
         };
 
         layer_1 {
             bindings = <
-                &jp_plus       &kp MINUS      &jp_aster    &kp SLASH    &jp_under    &jp_lbrace      &jp_lbrkt   &jp_equal    &jp_colon    &kp DOT      &jp_yen      &jp_tilde
-                &kp N1         &kp N2         &kp N3       &kp N4       &kp N5       &jp_rbrace      &jp_rbrkt   &kp N6       &kp N7       &kp N8       &kp N9       &kp N0
-                &kp N6         &kp N7         &kp N8       &kp N9       &kp N0                                   &kp N1       &kp N2       &kp N3       &kp N4       &kp N5
-                                              &trans       &trans       &mo 5                                    &trans       &trans       &trans
+                &kp F1         &kp F2       &kp F3       &kp F4       &kp F5       &lt 6 SPACE         &trans                 &kp F6       &kp F7         &kp F8         &kp F9        &kp F10
+                &kp N1         &kp N2       &kp N3       &kp N4       &kp N5       &trans              &trans                 &kp N6       &kp N7         &kp N8         &kp N9        &kp N0
+                &jp_plus       &kp MINUS    &jp_aster    &kp SLASH    &jp_under                                               &jp_equal    &jp_at         &jp_caret      &jp_colon     &mt RSHFT INTERNATIONAL_1
+                                            &trans       &trans       &trans                                                  &trans       &trans         &trans
             >;
         };
 
         layer_2 {
             bindings = <
-                &kp LA(TAB)    &kp LG(TAB)    &kp LG(V)    &kp LG(Z)    &kp LG(X)    &kp LC(C)       &kp LG(D)   &trans       &kp PG_UP    &kp UP       &kp PG_DN    &trans
-                &kp F1         &kp F2         &kp F3       &kp F4       &kp F5       &kp LC(V)       &kp LG(E)   &kp HOME     &kp LEFT     &kp DOWN     &kp RIGHT    &kp BSPC
-                &ht LSHFT F6   &kp F7         &kp F8       &kp F9       &kp F10                                  &kp END      &trans       &kp LA(UP)   &trans       &trans
-                                              &trans       &trans       &trans                                   &mo 5        &trans       &trans
+                &kp EXCL       &jp_dquote   &kp HASH     &kp DLLR     &kp PRCNT    &trans              &lt 6 SPACE            &jp_amp      &kp PG_UP      &kp UP         &kp PG_DN     &kp BSPC
+                &kp TAB        &jp_quote    &jp_lpar     &jp_lbrkt    &jp_lbrace   &trans              &trans                 &kp HOME     &kp LEFT       &kp DOWN       &kp RIGHT     &kp DEL
+                &trans         &jp_baqt     &jp_rpar     &jp_rbrkt    &jp_rbrace                                              &kp LA(UP)   &kp END        &trans         &trans        &trans
+                                            &trans       &trans       &trans                                                  &trans       &trans         &trans
             >;
         };
 
         layer_3 {
             bindings = <
-                &kp EXCL       &jp_dquote     &kp HASH     &kp DLLR     &kp PRCNT    &kp LG(Z)       &kp C_VOL_UP &jp_amp     &jp_quote    &jp_lpar     &jp_rpar     &jp_caret
-                &trans         &trans         &trans       &trans       &trans       &kp LG(TAB)     &kp C_VOL_DN &jp_at      &jp_baqt     &jp_lbrkt    &jp_lbrace   &trans
-                &trans         &trans         &trans       &trans       &trans                                    &jp_plus    &jp_aster    &jp_rbrkt    &jp_rbrace   &jp_under
-                                              &trans       &mo 5        &trans                                    &trans      &trans       &trans
+                &trans         &msc SCRL_UP   &mmv MOVE_UP   &msc SCRL_DOWN &trans   &trans            &trans                 &trans          &msc SCRL_UP   &mmv MOVE_UP   &msc SCRL_DOWN  &trans
+                &trans         &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &trans  &trans            &trans                 &msc SCRL_LEFT  &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_RIGHT
+                &trans         &trans         &mkp MB5       &mkp MB4       &trans                                            &trans          &mkp MB4       &mkp MB5       &trans          &trans
+                                              &mkp MB3       &mkp MB2       &mkp MB1                                          &mkp MB1        &mkp MB2       &mkp MB3
             >;
         };
 
         layer_4 {
             bindings = <
-                &trans         &trans         &trans       &trans       &trans       &trans          &kp PSCRN   &trans       &msc SCRL_UP   &mmv MOVE_UP   &msc SCRL_DOWN  &trans
-                &trans         &trans         &trans       &trans       &trans       &trans          &trans      &mkp LCLK    &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &trans
-                &trans         &trans         &trans       &trans       &trans                                   &mkp RCLK    &trans         &mkp MCLK      &trans          &trans
-                                              &trans       &trans       &trans                                   &trans       &mo 5          &trans
+                &kp LC(Q)      &kp LC(W)    &kp LC(E)    &kp LC(R)    &kp LC(T)    &trans              &trans                 &kp LC(Y)    &kp LC(U)      &kp LC(I)      &kp LC(O)     &kp LC(P)
+                &kp LC(A)      &kp LC(S)    &kp LC(D)    &kp LC(F)    &kp LC(G)    &trans              &trans                 &kp LC(H)    &kp LC(J)      &kp LC(K)      &kp LC(L)     &kp LC(SEMI)
+                &kp LC(Z)      &kp LC(X)    &kp LC(C)    &kp LC(V)    &kp LC(B)                                               &kp LC(N)    &kp LC(M)      &kp LC(COMMA)  &kp LC(DOT)   &kp LC(SLASH)
+                                            &trans       &trans       &trans                                                  &trans       &trans         &trans
             >;
         };
 
         layer_5 {
             bindings = <
-                &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &bt BT_CLR      &bt BT_CLR     &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4
-                &trans         &trans         &trans       &trans       &bt BT_CLR   &bt BT_CLR_ALL  &bt BT_CLR_ALL &bt BT_CLR   &trans       &trans       &trans       &trans
-                &bootloader    &trans         &trans       &trans       &trans                                      &trans       &trans       &trans       &trans       &bootloader
-                                              &trans       &trans       &trans                                      &trans       &trans       &trans
+                &kp KP_NUM      &kp KP_N7   &kp KP_N8    &kp KP_N9    &kp KP_PLUS  &kp KP_MINUS        &trans                 &kp ESC      &kp PG_UP      &kp UP         &kp PG_DN     &kp BSPC
+                &kp KP_SLASH    &kp KP_N4   &kp KP_N5    &kp KP_N6    &kp KP_PLUS  &trans              &trans                 &trans       &kp LEFT       &kp DOWN       &kp RIGHT     &kp DEL
+                &kp KP_ASTERISK &kp KP_N1   &kp KP_N2    &kp KP_N3    &kp KP_ENTER                                            &trans       &kp END        &trans         &trans        &trans
+                                            &kp KP_N0    &kp KP_DOT   &kp KP_ENTER                                            &trans       &trans         &trans
+            >;
+        };
+
+        layer_6 {
+            bindings = <
+                &bt BT_SEL 0   &bt BT_SEL 1    &bt BT_SEL 2     &bt BT_SEL 3         &bt BT_SEL 4 &trans &trans               &studio_unlock &out OUT_BLE &out OUT_USB   &bt BT_CLR    &bt BT_CLR_ALL
+                &kp LA(TAB)    &kp LS(LA(TAB)) &kp C_VOLUME_UP  &kp C_BRIGHTNESS_INC &trans       &trans &trans               &trans         &trans       &trans         &trans        &trans
+                &kp LG(TAB)    &kp LS(LG(TAB)) &kp C_VOLUME_DOWN &kp C_BRIGHTNESS_DEC &trans                                  &trans         &trans       &trans         &trans        &trans
+                                               &bootloader      &kp C_MUTE           &trans                                   &trans         &bootloader  &trans
             >;
         };
     };

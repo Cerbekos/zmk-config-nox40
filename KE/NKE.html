@@ -323,8 +323,7 @@
           <select id="binding-type">
             <option value="kp">キー</option>
             <option value="modified-kp">モッド＋キー</option>
-            <option value="mt">モッドタップ (&amp;mt)</option>
-            <option value="ht">ホールドタップ (&amp;ht)</option>
+            <option value="mt">モッドタップ</option>
             <option value="mo">押している間レイヤー</option>
             <option value="lt">長押しレイヤー／タップキー</option>
             <option value="tog">レイヤー切替</option>
@@ -361,7 +360,7 @@
     (() => {
       "use strict";
 
-      const LAYER_COUNT = 6;
+      const LAYER_COUNT = 7;
       const KEYS_PER_LAYER = 40;
       const KEY_UNIT = 54;
       const RIGHT_HALF_START = 6.5;
@@ -563,20 +562,28 @@
           "&kp BSPC", "&kp DEL", "&kp PG_UP", "&kp PG_DN", "&kp HOME", "&kp END",
           "&kp UP", "&kp DOWN", "&kp LEFT", "&kp RIGHT", "&kp CAPSLOCK", "&kp PRINTSCREEN",
           "&kp K_APPLICATION", "&kp INTERNATIONAL_1",
+          "&kp KP_NUM", "&kp KP_N0", "&kp KP_N1", "&kp KP_N2", "&kp KP_N3", "&kp KP_N4",
+          "&kp KP_N5", "&kp KP_N6", "&kp KP_N7", "&kp KP_N8", "&kp KP_N9",
+          "&kp KP_PLUS", "&kp KP_MINUS", "&kp KP_SLASH", "&kp KP_ASTERISK", "&kp KP_ENTER", "&kp KP_DOT",
           "&kp C_VOLUME_UP", "&kp C_VOLUME_DOWN", "&kp C_MUTE",
           "&kp C_BRIGHTNESS_INC", "&kp C_BRIGHTNESS_DEC"
         ]],
-        ["モッド・ホールドタップ", [
-          "&ht LSHFT Z", "&ht RSHFT SLASH", "&ht LSHFT F6",
-          "&mt LALT CAPS", "&mt RGUI K_APP", "&mt LCTRL Q", "&mt RCTRL MINUS",
-          "&mt LCTRL TAB", "&mt LSHFT CAPSLOCK", "&mt RALT BSPC", "&mt RGUI DEL",
-          "&kp LC(C)", "&kp LC(V)", "&kp LC(X)", "&kp LC(Z)",
-          "&kp LG(D)", "&kp LG(E)", "&kp LG(V)", "&kp LG(X)", "&kp LG(Z)",
+        ["モッド・モッドタップ", [
+          "&mt LSHFT Z", "&mt RSHFT SLASH", "&mt LCTRL ESC", "&mt LALT GRAVE",
+          "&mt RALT BSPC", "&mt RGUI DEL", "&mt RCTRL RS(CAPSLOCK)", "&mt RSHFT INTERNATIONAL_1",
+          "&mt LCTRL TAB", "&mt LSHFT CAPSLOCK", "&mt RCTRL Q", "&mt RCTRL MINUS",
+          "&kp LC(Q)", "&kp LC(W)", "&kp LC(E)", "&kp LC(R)", "&kp LC(T)",
+          "&kp LC(Y)", "&kp LC(U)", "&kp LC(I)", "&kp LC(O)", "&kp LC(P)",
+          "&kp LC(A)", "&kp LC(S)", "&kp LC(D)", "&kp LC(F)", "&kp LC(G)",
+          "&kp LC(H)", "&kp LC(J)", "&kp LC(K)", "&kp LC(L)", "&kp LC(SEMI)",
+          "&kp LC(Z)", "&kp LC(X)", "&kp LC(C)", "&kp LC(V)", "&kp LC(B)",
+          "&kp LC(N)", "&kp LC(M)", "&kp LC(COMMA)", "&kp LC(DOT)", "&kp LC(SLASH)",
           "&kp LA(TAB)", "&kp LS(LA(TAB))", "&kp LG(TAB)", "&kp LS(LG(TAB))", "&kp LA(UP)"
         ]],
         ["レイヤー・透過", [
-          "&lt 1 SPACE", "&lt 2 RET", "&lt 3 DEL", "&lt 4 BSPC",
-          "&mo 1", "&mo 2", "&mo 3", "&mo 4", "&mo 5",
+          "&lt 1 SPACE", "&lt 2 RET", "&lt 6 TAB", "&lt 6 SPACE",
+          "&mo 1", "&mo 2", "&mo 3", "&mo 4", "&mo 5", "&mo 6",
+          "&tog 3", "&tog 4", "&tog 5",
           "&trans", "&none"
         ]],
         ["マクロ（日本語配列記号）", [
@@ -587,7 +594,7 @@
         ]],
         ["タップダンス", []],
         ["マウス", [
-          "&mkp LCLK", "&mkp RCLK", "&mkp MCLK", "&mkp MB4", "&mkp MB5",
+          "&mkp MB1", "&mkp MB2", "&mkp MB3", "&mkp MB4", "&mkp MB5",
           "&msc SCRL_UP", "&msc SCRL_DOWN", "&msc SCRL_LEFT", "&msc SCRL_RIGHT",
           "&mmv MOVE_UP", "&mmv MOVE_DOWN", "&mmv MOVE_LEFT", "&mmv MOVE_RIGHT"
         ]],
@@ -775,29 +782,29 @@
         candidateBindings: new Map(),
         customBindings: new Set(),
         behaviorDefinitions: parseBehaviorDefinitions(`
-          td_QEC: tap_dance_0 {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            bindings = <&mt LCTRL Q>, <&kp ESC>;
-            label = "Q";
-          };
-          td_CS: tap_dance_1 {
+          td_COMMA_SEMI: tap_dance_1 {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             bindings = <&kp COMMA>, <&kp SEMI>;
             label = ",";
           };
-          td_DC: tap_dance_2 {
+          td_DOT_COLON: tap_dance_2 {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             bindings = <&kp DOT>, <&jp_colon>;
             label = ".";
           };
-          td_CME: tap_dance_3 {
+          td_Ctrl_MINUS_EQUAL: tap_dance_3 {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             bindings = <&mt RCTRL MINUS>, <&jp_equal>;
-            label = "-";
+            label = "/";
+          };
+          td_Ctrl_Q_ESC: tap_dance_4 {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            bindings = <&mt RCTRL Q>, <&kp ESC>;
+            label = "Q";
           };
           jp_dquote: jp_dquote { compatible = "zmk,behavior-macro"; #binding-cells = <0>; label = "JP_DQUOTE"; bindings = <&kp AT>; };
           jp_amp: jp_amp { compatible = "zmk,behavior-macro"; #binding-cells = <0>; label = "JP_AMP"; bindings = <&kp CARET>; };
@@ -828,10 +835,10 @@
       };
 
       const defaultTapDancePositions = new Map([
-        ["0:0", "td_QEC"],
-        ["0:23", "td_CME"],
-        ["0:31", "td_CS"],
-        ["0:32", "td_DC"]
+        ["0:0", "td_Ctrl_Q_ESC"],
+        ["0:23", "td_Ctrl_MINUS_EQUAL"],
+        ["0:31", "td_COMMA_SEMI"],
+        ["0:32", "td_DOT_COLON"]
       ]);
 
       for (const layer of layerNumbers) {
